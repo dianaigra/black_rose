@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Responsive Visual Novel Stage & Short-Viewport Layout */
+.vn-stage-frame {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+}
+
+.vn-side-slot {
+  bottom: 0;
+  height: min(94%, 48dvh, 66vw);
+}
+
+.vn-solo-slot {
+  bottom: 0;
+  height: min(94%, 52dvh, 96vw);
+}
+
+.vn-center-slot {
+  bottom: 0;
+  height: min(94%, 50dvh, 96vw);
+}
+
+.vn-sharik-slot {
+  bottom: 0;
+  height: min(78%, 38dvh, 56vw);
+}
+
+@media (min-width: 640px) {
+  .vn-side-slot {
+    height: min(94%, 52dvh, 56vw);
+  }
+
+  .vn-solo-slot {
+    height: min(94%, 56dvh, 72vw);
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 620px) {
+  .vn-stage-frame {
+    position: static;
+    flex: 0 0 0px;
+  }
+
+  .vn-side-slot,
+  .vn-solo-slot {
+    bottom: 0;
+    height: 68vh;
+  }
+
+  .vn-center-slot {
+    bottom: 168px;
+    height: 60vh;
+  }
+
+  .vn-sharik-slot {
+    bottom: 0;
+    height: 48vh;
+  }
+}
+
+.vn-choices-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .vn-choices-container {
+    gap: 0.625rem;
+  }
+}
+
+@media (max-height: 540px) and (min-width: 520px) {
+  .vn-choices-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+
+  .vn-choice-span-full {
+    grid-column: span 2 / span 2;
+  }
+}
+
+@media (max-height: 540px) {
+  .vn-short-header {
+    height: 2.75rem !important;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+
+  .vn-short-dialogue-pad {
+    padding: 0.5rem 0.9rem !important;
+  }
+
+  .vn-short-dialogue-text {
+    min-height: 0 !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .vn-short-ornament {
+    display: none !important;
+  }
+}
+
+@keyframes slow-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.035) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mystic-shimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes portal-curtain {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes portal-rift {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes portal-ring-outer {
+  0% {
+    opacity: 0.15;
+    transform: scale(1.35);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+}
+
+@keyframes portal-ring-inner {
+  0% {
+    opacity: 0.1;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.animate-slow-drift {
+  animation: slow-drift 28s ease-in-out infinite;
+}
+
+.animate-mystic-shimmer {
+  animation: mystic-shimmer 4s ease-in-out infinite;
+}
+
+.animate-portal-curtain {
+  animation: portal-curtain 1.95s ease-in-out forwards;
+}
+
+.animate-portal-rift {
+  animation: portal-rift 1.95s ease-in-out forwards;
+}
+
+.animate-portal-ring-outer {
+  animation: portal-ring-outer 1.95s ease-in-out forwards;
+}
+
+.animate-portal-ring-inner {
+  animation: portal-ring-inner 1.95s ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-drift,
+  .animate-mystic-shimmer,
+  .animate-portal-rift,
+  .animate-portal-ring-outer,
+  .animate-portal-ring-inner {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for backlog and codex drawers */
+.vn-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.vn-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.vn-scroll::-webkit-scrollbar-thumb {
+  background: rgba(160, 148, 134, 0.25);
+  border-radius: 9999px;
+}
+.vn-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 148, 134, 0.45);
+}
+
+/* Thematic Dual-Atmosphere + Contextual Cursors (desktop mouse/trackpad only) */
+@media (hover: hover) and (pointer: fine) {
+  :root,
+  html[data-atmosphere="mystic"] {
+    --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L10.5 22.5 L13.8 14.8 L21.5 11.5 Z' fill='%23120b16' stroke='%2307030a' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M2.8 2.8 L10.3 20.8 L13.2 14.2 Z' fill='%23f2ecf6'/%3E%3Cpath d='M2.8 2.8 L13.2 14.2 L19.8 11.2 Z' fill='%239f8fad'/%3E%3Cpath d='M15 13.5 L18 16.5 L15 19.5 L12 16.5 Z' fill='%23c42542' stroke='%23120b16' stroke-width='1.1'/%3E%3C/svg%3E") 2 2, auto;
+    --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L10.5 22.5 L13.8 14.8 L21.5 11.5 Z' fill='%23120b16' stroke='%2307030a' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M2.8 2.8 L10.3 20.8 L13.2 14.2 Z' fill='%23ffffff'/%3E%3Cpath d='M2.8 2.8 L13.2 14.2 L19.8 11.2 Z' fill='%23dbb6c6'/%3E%3Cpath d='M15.2 13 L18.7 16.5 L15.2 20 L11.7 16.5 Z' fill='%23ff2e52' stroke='%23120b16' stroke-width='1'/%3E%3Ccircle cx='15.2' cy='16.5' r='1.1' fill='%23ffb3c1'/%3E%3Cpath d='M15.2 10.5 V12 M15.2 21 V22.5 M9.2 16.5 H10.7 M19.7 16.5 H21.2' stroke='%23ff6682' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 2 2, pointer;
+    --cursor-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M17.5 17.5 L25.5 25.5' stroke='%2308040b' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M17.5 17.5 L25.5 25.5' stroke='%23cbbcd6' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='%23280a16' fill-opacity='0.34' stroke='%2308040b' stroke-width='3.8'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23f0e7f5' stroke-width='1.9'/%3E%3Cpath d='M12 6.5 V8.2 M12 15.8 V17.5 M6.5 12 H8.2 M15.8 12 H17.5' stroke='%23ff5c7a' stroke-width='1.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='1.3' fill='%23ff3b5c'/%3E%3C/svg%3E") 12 12, pointer;
+  }
+
+  html[data-atmosphere="calm"] {
+    --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L10.5 22.5 L13.8 14.8 L21.5 11.5 Z' fill='%231d1308' stroke='%23140d05' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M2.8 2.8 L10.3 20.8 L13.2 14.2 Z' fill='%23fdf6e7'/%3E%3Cpath d='M2.8 2.8 L13.2 14.2 L19.8 11.2 Z' fill='%23cca059'/%3E%3Cpath d='M15 13.5 L18 16.5 L15 19.5 L12 16.5 Z' fill='%23c47b21' stroke='%231d1308' stroke-width='1.1'/%3E%3C/svg%3E") 2 2, auto;
+    --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L10.5 22.5 L13.8 14.8 L21.5 11.5 Z' fill='%231d1308' stroke='%23140d05' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M2.8 2.8 L10.3 20.8 L13.2 14.2 Z' fill='%23ffffff'/%3E%3Cpath d='M2.8 2.8 L13.2 14.2 L19.8 11.2 Z' fill='%23e8bd6b'/%3E%3Cpath d='M15.2 13 L18.7 16.5 L15.2 20 L11.7 16.5 Z' fill='%23ffaa2b' stroke='%231d1308' stroke-width='1'/%3E%3Ccircle cx='15.2' cy='16.5' r='1.1' fill='%23fff2bd'/%3E%3Cpath d='M15.2 10.5 V12 M15.2 21 V22.5 M9.2 16.5 H10.7 M19.7 16.5 H21.2' stroke='%23ffd266' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 2 2, pointer;
+    --cursor-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M17.5 17.5 L25.5 25.5' stroke='%23140d05' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M17.5 17.5 L25.5 25.5' stroke='%23d4aa63' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='%232e1e08' fill-opacity='0.26' stroke='%23140d05' stroke-width='3.8'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%23fae1a8' stroke-width='1.9'/%3E%3Cpath d='M12 6.5 V8.2 M12 15.8 V17.5 M6.5 12 H8.2 M15.8 12 H17.5' stroke='%23ffcb66' stroke-width='1.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='1.3' fill='%23ffb842'/%3E%3C/svg%3E") 12 12, pointer;
+  }
+
+  html,
+  body,
+  #root {
+    cursor: var(--cursor-default);
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  .cursor-pointer {
+    cursor: var(--cursor-pointer);
+  }
+
+  [data-cursor="search"]:not(:disabled) {
+    cursor: var(--cursor-search);
+  }
+
+  input[type="range"]:not(:disabled) {
+    cursor: ew-resize;
+  }
+
+  button:disabled,
+  input:disabled {
+    cursor: var(--cursor-default);
+  }
+
+  button:disabled.disabled\:cursor-not-allowed,
+  input:disabled.disabled\:cursor-not-allowed {
+    cursor: not-allowed;
+  }
+}

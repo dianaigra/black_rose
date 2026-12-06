@@ -1,0 +1,8 @@
+{
+  "name": "Чёрная роза: Колодец теней",
+  "description": "Интерактивная визуальная новелла в стиле сверхреальности (14+). Первая глава истории Ксюши, таинственного колодца и мира вампиров.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
